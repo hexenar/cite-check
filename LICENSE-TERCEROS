@@ -1,0 +1,36 @@
+cite-check incluye partes adaptadas de otro proyecto. Este archivo lleva su aviso de licencia.
+cite-check includes parts adapted from another project. This file carries its license notice.
+
+Science-Skill (cite-verify) — https://github.com/OIerYangJZ/Science-Skill
+
+En `cite_check.py` derivan de ese proyecto, en ideas y en código:
+In `cite_check.py`, these derive from that project, in ideas and in code:
+
+- `Red.crossref_correcciones`, `actualizaciones_de`, `RE_NOTA_CORR` y/and `TIPOS_GRAVES`:
+  retractaciones y correcciones · retractions and corrections
+- `comparar_metadatos`: referencia impresa contra Crossref · printed reference vs Crossref
+- `Red.texto_libre_pmc`: lector del texto libre de PMC (JATS) · reader of PMC free text (JATS)
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 OIerYangJZ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

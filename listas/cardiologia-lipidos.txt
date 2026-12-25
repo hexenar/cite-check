@@ -1,0 +1,51 @@
+# Acrónimos genéricos de cardiología y lípidos: no identifican un ensayo.
+# Generic cardiology and lipid acronyms: they do not identify a trial.
+#
+# Uso · Use:  --ignorar-archivo listas/cardiologia-lipidos.txt
+# Uno por línea; «LDL» cubre también «LDL-C». One per line; "LDL" also covers "LDL-C".
+
+# Lípidos · Lipids
+LDL
+HDL
+VLDL
+IDL
+TG
+TC
+PCSK9
+CETP
+ANGPTL3
+APOB
+APOA
+APOE
+LPA
+FH
+HEFH
+HOFH
+
+# Cardiología · Cardiology
+ASCVD
+CVD
+CV
+CHD
+CAD
+CAC
+MI
+ACS
+PCI
+CABG
+HF
+AF
+
+# Escalas de riesgo y guías · Risk scores and guidelines
+PREVENT
+SCORE
+SCORE2
+COR
+LOE
+
+# Sociedades · Societies
+ESC
+EAS
+ACC
+AHA
+NLA

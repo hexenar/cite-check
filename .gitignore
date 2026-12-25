@@ -1,0 +1,15 @@
+# cachés
+__pycache__/
+*.pyc
+.cache/
+_cache/
+.venv/
+
+# sistema y copias
+.DS_Store
+*.bak*
+
+# salidas del programa
+REFS_*
+COTEJO_CITAS_*
+CITE_CHECK_*

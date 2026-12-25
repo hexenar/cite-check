@@ -1,0 +1,68 @@
+{
+  "crossref": {
+    "10.5555/cc.auriga1": {
+      "DOI": "10.5555/cc.auriga1", "type": "journal-article",
+      "title": ["Zorvelin in invented disease: the AURIGA-1 trial"],
+      "author": [{"family": "Quillfeather", "given": "A"}, {"family": "Marrowdale", "given": "B"}],
+      "issued": {"date-parts": [[2019, 3]]}, "volume": "12", "page": "101-110",
+      "container-title": ["Journal of Invented Trials"]
+    },
+    "10.5555/cc.nortia": {
+      "DOI": "10.5555/cc.nortia", "type": "journal-article",
+      "title": ["Brimotase in invented disease: the NORTIA randomised study"],
+      "author": [{"family": "Thistlewood", "given": "C"}],
+      "issued": {"date-parts": [[2020, 6]]}, "volume": "13", "page": "201-212",
+      "container-title": ["Journal of Invented Trials"],
+      "updated-by": [{"DOI": "10.5555/cc.nortia.fe", "type": "correction", "source": "publisher"}]
+    },
+    "10.5555/cc.velmar": {
+      "DOI": "10.5555/cc.velmar", "type": "journal-article",
+      "title": ["Quorine and admissions in the VELMAR study"],
+      "author": [{"family": "Fernhollow", "given": "E"}],
+      "issued": {"date-parts": [[2018, 1]]}, "volume": "11", "page": "55-63",
+      "container-title": ["Journal of Invented Trials"],
+      "updated-by": [{"DOI": "10.5555/cc.velmar.ret", "type": "retraction", "source": "retraction-watch"}]
+    },
+    "10.5555/cc.tessera": {
+      "DOI": "10.5555/cc.tessera", "type": "journal-article",
+      "title": ["Tessaline in an open program"],
+      "author": [{"family": "Wexcombe", "given": "H"}],
+      "issued": {"date-parts": [[2021, 9]]}, "volume": "14", "page": "301-309",
+      "container-title": ["Journal of Invented Trials"]
+    }
+  },
+  "crossref_bib": {
+    "Oakhurst J, Lindqvist K. Pooled estimates for invented drugs. Invent Rev. 2022;5:77-88.": {
+      "DOI": "10.5555/cc.pooled", "type": "journal-article",
+      "title": ["Pooled estimates for invented drugs"],
+      "author": [{"family": "Oakhurst", "given": "J"}],
+      "issued": {"date-parts": [[2022, 2]]}, "volume": "5", "page": "77-88",
+      "container-title": ["Invented Reviews"]
+    }
+  },
+  "pubmed": {
+    "10.5555/cc.auriga1": {
+      "pmid": "90000001",
+      "texto": "Zorvelin in invented disease: the AURIGA-1 trial. RESULTS: The primary outcome occurred in 14.2 percent of the zorvelin group and in 18.9 percent of the placebo group (hazard ratio, 0.75). Median follow-up was 24 months."
+    },
+    "10.5555/cc.nortia": {
+      "pmid": "90000002",
+      "texto": "Brimotase in invented disease: the NORTIA randomised study. RESULTS: Events fell from 16.3 to 11.0% with brimotase. Mean systolic pressure was 128 mm Hg at the last visit."
+    },
+    "10.5555/cc.velmar": {
+      "pmid": "90000003",
+      "texto": "Quorine and admissions in the VELMAR study. Admissions were fewer with quorine."
+    },
+    "10.5555/cc.tessera": {
+      "pmid": "90000004",
+      "texto": "Tessaline in an open program. Adherence was high in the open program."
+    },
+    "10.5555/cc.pooled": {"pmid": "", "texto": ""}
+  },
+  "pmc": {
+    "10.5555/cc.tessera": [
+      "PMC9000004",
+      "Tessaline was given in an open program. Adherence, measured by pill count, reached 87.3% at the last visit. The first phase lasted 45 days."
+    ]
+  }
+}
