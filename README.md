@@ -57,7 +57,7 @@ El tercer comando necesita una carpeta `pdfs/`. Baja el artículo de acceso abie
 
 La entrada puede ser `.md` o `.pdf`. Las referencias van numeradas («1. Autor…») debajo de un encabezado «References» o «Referencias».
 
-La primera corrida consulta la red y tarda unos segundos por referencia (el ejemplo, menos de un minuto). Las siguientes usan el caché.
+La primera corrida consulta la red y tarda unos 12 segundos por referencia: el ejemplo (6 referencias), cerca de un minuto; un artículo con 53, unos 11 minutos. Las siguientes usan el caché.
 
 Cada corrida escribe en la carpeta de salida:
 
