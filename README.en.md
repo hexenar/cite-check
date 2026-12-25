@@ -57,7 +57,7 @@ The third command needs a `pdfs/` folder. Download the open-access article whose
 
 The input can be `.md` or `.pdf`. References are numbered ("1. Author…") under a "References" or "Referencias" heading.
 
-The first run queries the network and takes a few seconds per reference (the example, under a minute). Later runs use the cache.
+The first run queries the network and takes about 12 seconds per reference: the example (6 references), about a minute; an article with 53, about 11 minutes. Later runs use the cache.
 
 Each run writes to the output folder:
 
