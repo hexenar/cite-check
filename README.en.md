@@ -6,7 +6,14 @@ Does the reference say what the sentence claims?
 
 It reads a biomedical manuscript or article with numbered citations and warns where the cited reference does not seem to say what the sentence claims. It gives warnings, not verdicts: you close each one by reading the source.
 
-## What's new · v1.0.0 (2026-12-24)
+## What's new
+
+**v1.0.1 (2026-12-25)**
+
+- PMC free text is no longer lost to error 429. The PMC identifier now comes from the PubMed response, which was already being downloaded; the PMC converter, which rejects some requests, is used only for what PubMed does not resolve.
+- One request fewer per reference on the first run. The v1.0.0 cache still works.
+
+**v1.0.0 (2026-12-24)**
 
 - First public version.
 
