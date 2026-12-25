@@ -14,6 +14,10 @@ JATS = """<?xml version="1.0"?><pmc-articleset><article><front><abstract><p>Shor
 PUBMED = ("<ArticleTitle>The <i>AURIGA-1</i> trial</ArticleTitle><AbstractText Label=\"RESULTS\">It was 14.2%."
           "</AbstractText>")
 
+IDS = ('<PubmedData><ArticleIdList><ArticleId IdType="pubmed">90000001</ArticleId>%s</ArticleIdList><ReferenceList>'
+       '<Reference><ArticleIdList><ArticleId IdType="pubmed">7</ArticleId><ArticleId IdType="pmc">%s</ArticleId>'
+       '</ArticleIdList></Reference></ReferenceList></PubmedData>')
+
 
 class ConRespuestas(Caso):
     def red(self, *respuestas):
@@ -124,6 +128,31 @@ class Lectores(ConRespuestas):
         for url in self.urls():
             self.assertIn("tool=cite-check", url)
         self.assertEqual(cc.Red(True).texto_libre_pmc("10.5555/a"), (pmcid, texto))
+
+    def test_el_pmcid_sale_de_pubmed_sin_convertidor(self):
+        red = self.red(PUBMED + IDS % ('<ArticleId IdType="pmc">PMC9000001</ArticleId>', "PMC7"), JATS)
+        red.pubmed("10.5555/a", "90000001")
+        self.assertEqual(red.texto_libre_pmc("10.5555/a", "90000001")[0], "PMC9000001")
+        self.assertEqual(len(self.pedidos), 2)
+        self.assertNotIn("idconv", " ".join(self.urls()))
+
+    def test_sin_pmcid_propio_no_toma_el_de_la_bibliografia(self):
+        red = self.red(PUBMED + IDS % ("", "PMC7"))
+        red.pubmed("", "90000001")
+        self.assertEqual(red.texto_libre_pmc("", "90000001"), ("", ""))
+        self.assertEqual(len(self.pedidos), 1)
+
+    def test_el_convertidor_queda_para_lo_que_pubmed_no_resuelve(self):
+        self.assertIsNone(cc.pmcid_de_pubmed(IDS % ("", "PMC7"), "123"))     # la lista es de otro artículo
+        limite = urllib.error.HTTPError("u", 429, "no", {}, None)
+        red = self.red({"esearchresult": {"idlist": []}}, limite, limite, {"records": [{"pmcid": "PMC9000001"}]}, JATS)
+        red.pubmed("10.5555/a")
+        self.assertEqual(red.texto_libre_pmc("10.5555/a")[0], "PMC9000001")  # dos 429 y a la tercera responde
+
+    def test_un_cache_de_la_version_anterior_sigue_sirviendo(self):
+        red = self.red({"records": [{"pmcid": "PMC9000001"}]}, JATS)
+        red._guardar("pubmed", "10.5555_a", {"pmid": "90000001", "texto": "x"})
+        self.assertEqual(red.texto_libre_pmc("10.5555/a")[0], "PMC9000001")
 
     def test_pmc_que_solo_da_el_resumen_no_cuenta(self):
         red = self.red({"records": [{"pmcid": "PMC9000001"}]}, JATS.replace("body>", "nota>"))

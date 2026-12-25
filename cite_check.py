@@ -32,7 +32,7 @@ from collections import Counter, namedtuple
 from datetime import date
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 URL_PROYECTO = "https://github.com/hexenar/cite-check"
 
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"'<>\]\[]+")
@@ -775,10 +775,24 @@ def agente():
     return "cite-check/%s (+%s%s)" % (VERSION, URL_PROYECTO, "; mailto:" + correo if correo else "")
 
 
+def pmcid_de_pubmed(xml, pmid):
+    """PMCID del propio artículo según el XML de PubMed; "" si no tiene; None si no se puede saber.
+
+    Solo cuenta la primera lista de identificadores, y solo si es la de este PMID: la bibliografía del
+    artículo lleva las suyas, con el PMCID de otros."""
+    m = re.search(r"<ArticleIdList>(.*?)</ArticleIdList>", xml, re.S)
+    ids = dict(re.findall(r'<ArticleId IdType="(\w+)">([^<]*)</ArticleId>', m.group(1))) if m else {}
+    return ids.get("pmc", "").strip() if ids.get("pubmed", "").strip() == pmid else None
+
+
 def identificacion_ncbi():
     """NCBI pide que cada herramienta se nombre en la URL; el correo, solo si el usuario lo dio."""
     correo = correo_contacto()
     return "&tool=cite-check" + ("&email=" + urllib.parse.quote(correo) if correo else "")
+
+
+def clave_pubmed(doi, pmid):
+    return doi_seguro(doi) if doi else ("pmid_" + (pmid or "sin"))
 
 
 class Red(object):
@@ -878,9 +892,10 @@ class Red(object):
 
     def texto_libre_pmc(self, doi, pmid=""):
         """Texto completo de acceso abierto en PMC (resumen, cuerpo y tablas; sin la bibliografía,
-        que mete años y páginas ajenos): DOI/PMID → PMCID con el convertidor de NCBI → JATS con
-        efetch. Devuelve (pmcid, texto) o ("", ""). El lector de JATS está adaptado de Science-Skill
-        (ver LICENSE-TERCEROS)."""
+        que mete años y páginas ajenos): PMCID → JATS con efetch. Devuelve (pmcid, texto) o ("", "").
+        El PMCID sale de lo que `pubmed()` ya guardó; el convertidor de PMC queda para lo que PubMed no
+        resuelve, porque responde 429 a cerca de un tercio de las consultas aunque vayan espaciadas.
+        El lector de JATS está adaptado de Science-Skill (ver LICENSE-TERCEROS)."""
         clave = doi_seguro(doi or ("pmid-" + pmid))
         d = carpeta_cache() / "pmc"
         d.mkdir(parents=True, exist_ok=True)
@@ -890,14 +905,16 @@ class Red(object):
             return (pmcid, texto) if pmcid else ("", "")
         if self.sin_red:
             return "", ""
-        self._pausa_pubmed()
-        j = self._bajar("https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?format=json&ids="
-                        + urllib.parse.quote(doi or pmid, safe="") + identificacion_ncbi(),
-                        intentos=2, espera=15)
-        if not isinstance(j, dict):
-            return "", ""                       # sin respuesta: no se guarda, se reintenta otro día
-        recs = j.get("records") or []
-        pmcid, texto, completo = (recs[0].get("pmcid") or "") if recs else "", "", True
+        pmcid = (self._leer("pubmed", clave_pubmed(doi, pmid)) or {}).get("pmcid")
+        if pmcid is None:
+            self._pausa_pubmed()
+            j = self._bajar("https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?format=json&ids="
+                            + urllib.parse.quote(doi or pmid, safe="") + identificacion_ncbi(), espera=15)
+            if not isinstance(j, dict):
+                return "", ""                   # sin respuesta: no se guarda, se reintenta otro día
+            recs = j.get("records") or []
+            pmcid = (recs[0].get("pmcid") or "") if recs else ""
+        texto, completo = "", True
         if pmcid:
             self._pausa_pubmed()
             xml = self._bajar("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id="
@@ -938,7 +955,7 @@ class Red(object):
         Con `pmid_dado` (el del enlace [PubMed] del PDF) se salta `esearch` y se va directo a
         `efetch`: una llamada menos y sin el riesgo de que el DOI no esté indizado.
         """
-        clave = doi_seguro(doi) if doi else ("pmid_" + (pmid_dado or "sin"))
+        clave = clave_pubmed(doi, pmid_dado)
         c = self._leer("pubmed", clave)
         if c is not None:
             return c.get("pmid", ""), c.get("texto", "")
@@ -954,12 +971,13 @@ class Red(object):
                 pmid = lista[0] if lista else ""
             else:
                 completo = False
-        texto = ""
+        texto, pmcid = "", None
         if pmid:
             self._pausa_pubmed()
             x = self._bajar("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id="
                             + pmid + "&retmode=xml" + identificacion_ncbi(), texto=True)
             if isinstance(x, str) and x != "404":
+                pmcid = pmcid_de_pubmed(x, pmid)
                 partes = [re.sub(r"<[^>]+>", " ", t) for t in
                           re.findall(r"<ArticleTitle[^>]*>(.*?)</ArticleTitle>", x, re.S)]
                 for m in re.finditer(r"<AbstractText([^>]*)>(.*?)</AbstractText>", x, re.S):
@@ -970,7 +988,10 @@ class Red(object):
             else:
                 completo = False
         if completo:                               # un fallo de red no es «sin resumen»: se reintenta
-            self._guardar("pubmed", clave, {"pmid": pmid, "texto": texto})
+            dato = {"pmid": pmid, "texto": texto}
+            if pmcid is not None:
+                dato["pmcid"] = pmcid
+            self._guardar("pubmed", clave, dato)
         return pmid, texto
 
 

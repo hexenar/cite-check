@@ -6,7 +6,14 @@ English: [README.en.md](README.en.md)
 
 Lee un manuscrito o artículo biomédico con citas numeradas y avisa dónde la referencia citada no parece decir lo que afirma la frase. Da avisos, no veredictos: tú cierras cada uno leyendo la fuente.
 
-## Novedades · v1.0.0 (24-dic-2026)
+## Novedades
+
+**v1.0.1 (25-dic-2026)**
+
+- El texto libre de PMC ya no se pierde por el error 429. El identificador de PMC se toma de la respuesta de PubMed, que ya se descargaba; el convertidor de PMC, que rechaza parte de las consultas, queda solo para lo que PubMed no resuelve.
+- Una consulta menos por referencia en la primera corrida. El caché de la v1.0.0 sigue sirviendo.
+
+**v1.0.0 (24-dic-2026)**
 
 - Primera versión pública.
 
